@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大龄赴日小测评（基础版）</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont;
+  background: linear-gradient(#a8e0ff, #fef6e4);
+}
+
+.container {
+  max-width: 480px;
+  margin: auto;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+h1 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.question {
+  font-size: 20px;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.option {
+  font-size: 18px;
+  padding: 14px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  border: 2px solid #ddd;
+  background: #fff;
+  cursor: pointer;
+}
+
+.option:hover {
+  background: #fff8dc;
+  border-color: #ffcc66;
+}
+
+.progress {
+  height: 10px;
+  background: #eee;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.bar {
+  height: 10px;
+  width: 0%;
+  background: #ffcc66;
+  border-radius: 10px;
+}
+
+.result {
+  display: none;
+  white-space: pre-line;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.tag {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="card">
+
+<h1>🎮 大龄赴日小测评（基础版）</h1>
+<p>40岁还有没有机会去日本？<br>这是我自己做的一套小测试。</p >
+
+<div id="intro">
+<p>
+这个测评没有标准答案。<br><br>
+我自己40+，这几年一直在认真想：要不要去日本。<br><br>
+就把一些关键因素整理成了这8个问题。<br><br>
+不一定准，但能大概看清自己现在在哪个位置。
+</p >
+<button onclick="start()">👉 开始测试</button>
+</div>
+
+<div id="quiz" style="display:none;">
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div id="q"></div>
+</div>
+
+<div class="result" id="result"></div>
+
+</div>
+</div>
+
+<script>
+
+const questions = [
+{q:"🎂 你现在多大了",o:[
+["35岁以下",3],["35–40",2],["40–45",1],["45以上",0]
+]},
+{q:"📚 日语大概什么水平",o:[
+["N1",4],["N2",3],["N3",2],["会一点",1],["完全不会",0]
+]},
+{q:"💰 一年大概收入",o:[
+["50万以上",3],["20–50万",2],["10–20万",1],["10万以下",0]
+]},
+{q:"🏦 能拿出多少钱",o:[
+["100万以上",3],["50–100万",2],["20–50万",1],["20万以下",0]
+]},
+{q:"🏠 家庭情况",o:[
+["单身",3],["已婚没孩子",2],["有孩子（小学及以下）",1],["有孩子（初中及以上）",0]
+]},
+{q:"🧳 能接受从头开始吗",o:[
+["可以",3],["勉强可以",2],["有点难",1],["完全不行",0]
+]},
+{q:"📖 愿不愿意再学习",o:[
+["愿意",3],["可以",2],["有点抗拒",1],["不想",0]
+]},
+{q:"🧭 为什么想去日本",o:[
+["长期生活/孩子",3],["工作机会",2],["换个环境",1],["说不上来",0]
+]}
+];
+
+let i=0,score=0;
+
+function start(){
+  document.getElementById("intro").style.display="none";
+  document.getElementById("quiz").style.display="block";
+  show();
+}
+
+function show(){
+  let q=questions[i];
+  let html=`<div class="question">${q.q}</div>`;
+  q.o.forEach(o=>{
+    html+=`<div class="option" onclick="next(${o[1]})">🎁 ${o[0]}</div>`;
+  });
+  document.getElementById("q").innerHTML=html;
+  document.getElementById("bar").style.width=(i/questions.length*100)+"%";
+}
+
+function next(s){
+  score+=s;
+  i++;
+  if(i<questions.length){
+    show();
+  }else{
+    result();
+  }
+}
+
+function result(){
+  document.getElementById("quiz").style.display="none";
+  let text="";
+
+  if(score>=18){
+    text=`🟢 高可行（可以推进）
+
+你大概率属于条件不错的一类：
+- 有语言或资金
+- 心态也比较开放
+
+可以考虑：
+👉 人文签 / 留学转职  
+👉 或经营管理签（看资金）
+
+节奏上：
+👉 6–12个月内是有机会落地的
+
+提醒一句：
+很多人不是卡在能力，而是卡在选错路径`;
+  }
+  else if(score>=10){
+    text=`🟡 可以，但要算清楚
+
+你这种情况其实是最多的。
+
+问题通常在：
+- 年龄 + 语言
+- 或资金不够稳
+
+可以考虑：
+👉 留学（语言/修士）
+👉 或曲线找工作
+
+节奏上：
+👉 可能要1–2年准备
+
+不太适合：
+👉 冲动直接过来`;
+  }
+  else{
+    text=`🔴 现在直接去风险比较大
+
+常见问题是：
+- 钱不够 / 语言弱
+- 或很难接受从头开始
+
+风险是：
+👉 找不到工作  
+👉 心理压力会很大  
+
+更现实的做法：
+👉 先在国内把基础补一补  
+👉 或考虑别的路径  
+
+不是完全没机会，但要换个走法`;
+  }
+
+  text+=`
+
+————————————
+
+如果你把这8题认真做完，
+其实已经比很多人更清醒了。
+
+我当时也是一条条这样算的，
+越算越纠结。
+
+后来才发现一个挺扎心的点：
+
+👉 很多人不是不能去  
+而是：
+- 选错路径  
+- 或低估现实落差  
+
+我是正在踩坑&排雷的LiuLiu，
+如果你也在想这件事，欢迎围观和找我聊聊。`;
+
+  let r=document.getElementById("result");
+  r.style.display="block";
+  r.innerText=text;
+}
+
+</script>
+
+</body>
+</html>
